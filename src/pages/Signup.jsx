@@ -82,7 +82,7 @@ function Signup() {
     });
     
     if (result.success) {
-      success('Your account has been created!', 'Welcome to ClinicCare');
+      success('Your account has been created!', 'Welcome to Clinic Care');
       navigate('/dashboard');
     } else {
       showError(result.message);
@@ -102,13 +102,13 @@ function Signup() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
               </svg>
             </div>
-            <span className="text-2xl font-heading font-bold text-white">ClinicCare Lite</span>
+            <span className="text-2xl font-heading font-bold text-white">Clinic Care</span>
           </div>
         </div>
         
         <div className="text-white">
           <h1 className="text-4xl font-heading font-bold mb-4 leading-tight">
-            Join ClinicCare<br/>
+            Join Clinic Care<br/>
             <span className="text-white/80">Start Managing Today</span>
           </h1>
           <p className="text-lg text-white/70 max-w-md">
@@ -129,7 +129,7 @@ function Signup() {
         </div>
         
         <div className="text-white/50 text-sm">
-          © 2025 ClinicCare Lite. All rights reserved.
+          © 2025 Clinic Care. All rights reserved.
         </div>
       </div>
       
@@ -144,7 +144,7 @@ function Signup() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
               </svg>
             </div>
-            <span className="text-xl font-heading font-bold text-slate-800">ClinicCare Lite</span>
+            <span className="text-xl font-heading font-bold text-slate-800">Clinic Care</span>
           </div>
           
           <div className="text-center mb-8">
@@ -152,7 +152,7 @@ function Signup() {
               Create Account
             </h2>
             <p className="text-slate-500">
-              Get started with ClinicCare Lite
+              Get started with Clinic Care
             </p>
           </div>
           

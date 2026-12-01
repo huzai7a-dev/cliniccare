@@ -1,7 +1,7 @@
 /**
  * Application Constants
  * 
- * @description Centralized constants for the ClinicCare Lite application
+ * @description Centralized constants for the Clinic Care application
  */
 
 export const IS_DEMO = import.meta.env.VITE_IS_DEMO === 'true';
@@ -213,7 +213,7 @@ export const DEFAULT_SETTINGS = {
   lowStockThreshold: 20,
   nearExpiryDays: 30,
   appointmentReminderHours: 24,
-  clinicName: 'ClinicCare Lite',
+  clinicName: 'Clinic Care',
   clinicContact: '',
   clinicAddress: '',
   theme: 'light',

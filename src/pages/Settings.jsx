@@ -259,7 +259,7 @@ function Settings() {
               value={settings.clinicName || ''}
               onChange={(e) => handleSettingChange('clinicName', e.target.value)}
               className="input"
-              placeholder="ClinicCare Lite"
+              placeholder="Clinic Care"
             />
           </div>
           
@@ -361,14 +361,14 @@ function Settings() {
       {/* About */}
       <div className="card">
         <h2 className="text-lg font-heading font-semibold text-slate-800 mb-4">
-          About ClinicCare Lite
+          About Clinic Care
         </h2>
         <div className="text-sm text-slate-600 space-y-2">
           <p><strong>Version:</strong> 1.0.0</p>
           <p><strong>Type:</strong> Offline-first Progressive Web App</p>
           <p><strong>Storage:</strong> LocalStorage / IndexedDB</p>
           <p className="pt-2">
-            ClinicCare Lite is a clinic management application 
+            Clinic Care is a clinic management application
             designed for offline-first operation. All data is stored locally 
             in your browser.
           </p>

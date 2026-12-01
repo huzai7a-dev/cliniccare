@@ -1,7 +1,7 @@
 /**
  * Helper Utilities
  * 
- * @description Common utility functions for ClinicCare Lite
+ * @description Common utility functions for Clinic Care
  */
 
 import { format, parseISO, differenceInDays, differenceInYears, isAfter, isBefore, isToday, addDays } from 'date-fns';

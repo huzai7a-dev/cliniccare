@@ -26,7 +26,7 @@ function Header({ onMenuClick }) {
   
   // Get page title from route
   const pageTitle = PAGE_TITLES[location.pathname] || 
-    (location.pathname.startsWith('/patients/') ? 'Patient Details' : 'ClinicCare Lite');
+    (location.pathname.startsWith('/patients/') ? 'Patient Details' : 'Clinic Care');
   
   // Update time every minute
   useEffect(() => {

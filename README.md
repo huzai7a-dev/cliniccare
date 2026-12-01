@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🏥 ClinicCare Lite
+# 🏥 Clinic Care
 
-### Offline-First Clinic Management System (EMR Lite)
+### Offline-First Clinic Management System (EMR)
 
 [![React](https://img.shields.io/badge/React-18.2-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -34,7 +34,7 @@
 
 ## 🌟 Overview
 
-**ClinicCare Lite** is the digital backbone of how a clinic operates. It replaces paper forms and organizes every step of the patient journey — from scheduling an appointment to generating the final visit summary.
+**Clinic Care** replaces paper forms and organizes patient records, appointments, and visit summaries.
 
 This application follows the **exact same workflow** used in professional EMR systems like:
 - OpenMRS
@@ -43,7 +43,7 @@ This application follows the **exact same workflow** used in professional EMR sy
 - AthenaHealth EMR
 - SmartClinic
 
-### Why ClinicCare Lite?
+### Why Clinic Care?
 
 | Real-World Problem | Our Solution |
 |--------------------|--------------|
@@ -60,7 +60,7 @@ This application follows the **exact same workflow** used in professional EMR sy
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                          CLINICCARE LITE ARCHITECTURE                        │
+│                          CLINIC CARE ARCHITECTURE                            │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │   ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐  │
@@ -281,7 +281,7 @@ With `VITE_IS_DEMO=true`, sign in with username `demo` and password `demo123`. S
 ## 📁 Project Structure
 
 ```
-cliniccare-lite/
+cliniccare/
 ├── public/
 │   └── favicon.svg
 ├── src/
@@ -409,7 +409,7 @@ SCHEDULED → CHECKED_IN → IN_QUEUE → WITH_DOCTOR → LAB/PHARMACY → COMPL
 
 **Sharon**
 - GitHub: [@Sharon-DA](https://github.com/Sharon-DA)
-- Project: [ClinicCare Lite](https://github.com/Sharon-DA/cliniccare-lite)
+- Project: [Clinic Care](https://github.com/Sharon-DA/cliniccare-lite)
 
 ---
 
@@ -423,7 +423,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### 🏥 Built for the eHealth Africa Cohort
 
-**ClinicCare Lite** — A real-world clinic management solution
+**Clinic Care**, a clinic management application
 
 *Offline-first • Role-based • Industry-standard workflow*
 

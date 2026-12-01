@@ -1,5 +1,5 @@
 /**
- * Seed Data for ClinicCare Lite
+ * Seed Data for Clinic Care
  * 
  * @description Sample data for demonstration and testing
  * Import this data via Settings > Restore from Backup or use the loadSeedData function
@@ -327,7 +327,7 @@ export const seedSettings = {
   id: 'settings_001',
   lowStockThreshold: 20,
   nearExpiryDays: 30,
-  clinicName: 'ClinicCare Lite Demo Clinic',
+  clinicName: 'Clinic Care Demo Clinic',
   clinicContact: '+234 800 123 4567',
   clinicAddress: '123 Healthcare Avenue, Medical District',
   theme: 'light',

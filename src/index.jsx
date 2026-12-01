@@ -1,5 +1,5 @@
 /**
- * ClinicCare Lite - Entry Point
+ * Clinic Care - Entry Point
  * Offline-first Clinic Management Application
  * 
  * @description Main entry file that mounts the React application

@@ -147,8 +147,7 @@ function Sidebar({ isOpen, onClose }) {
                 </svg>
               </div>
               <div>
-                <h1 className="font-heading font-bold text-lg text-slate-800">ClinicCare</h1>
-                <span className="text-xs text-clinic-600 font-medium">Lite</span>
+                <h1 className="font-heading font-bold text-lg text-slate-800">Clinic Care</h1>
               </div>
             </div>
             
@@ -234,7 +233,7 @@ function Sidebar({ isOpen, onClose }) {
             
             {/* Version Info */}
             <div className="mt-4 text-center text-xs text-slate-400">
-              <p>ClinicCare Lite v1.0.0</p>
+              <p>Clinic Care v1.0.0</p>
               <p className="mt-1">Offline-first • Secure</p>
             </div>
           </div>

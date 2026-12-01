@@ -1,5 +1,5 @@
 /**
- * ClinicCare Lite - Main Application Component
+ * Clinic Care - Main Application Component
  * 
  * @description Root component handling routing and layout structure
  * @features

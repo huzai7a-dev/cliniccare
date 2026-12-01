@@ -73,7 +73,7 @@ function Login() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
               </svg>
             </div>
-            <span className="text-2xl font-heading font-bold text-white">ClinicCare Lite</span>
+            <span className="text-2xl font-heading font-bold text-white">Clinic Care</span>
           </div>
         </div>
         
@@ -110,7 +110,7 @@ function Login() {
         </div>
         
         <div className="text-white/50 text-sm">
-          © 2025 ClinicCare Lite. All rights reserved.
+          © 2025 Clinic Care. All rights reserved.
         </div>
       </div>
       
@@ -125,7 +125,7 @@ function Login() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
               </svg>
             </div>
-            <span className="text-xl font-heading font-bold text-slate-800">ClinicCare Lite</span>
+            <span className="text-xl font-heading font-bold text-slate-800">Clinic Care</span>
           </div>
           
           <div className="text-center mb-8">

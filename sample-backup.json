@@ -228,7 +228,7 @@
       "id": "settings_001",
       "lowStockThreshold": 20,
       "nearExpiryDays": 30,
-      "clinicName": "ClinicCare Lite Demo",
+      "clinicName": "Clinic Care Demo",
       "clinicContact": "+234 800 123 4567",
       "clinicAddress": "123 Healthcare Avenue",
       "createdAt": "2025-01-01T00:00:00.000Z"
