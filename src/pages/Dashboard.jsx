@@ -8,7 +8,7 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLocalDB } from '../hooks/useLocalDB';
-import { STORAGE_KEYS, APPOINTMENT_STATUS } from '../utils/constants';
+import { IS_DEMO, STORAGE_KEYS, APPOINTMENT_STATUS } from '../utils/constants';
 import { formatDate, isDateToday, isPast, daysUntil, isWithinDays } from '../utils/helpers';
 import Badge from '../components/common/Badge';
 
@@ -202,7 +202,7 @@ function Dashboard() {
                   {stats.expired.map(item => item.name).join(', ')}
                 </p>
               </div>
-              <Link to="/inventory" className="btn-ghost text-red-700 text-sm">View</Link>
+              <Link to="/inventory" aria-disabled={IS_DEMO} tabIndex={IS_DEMO ? -1 : undefined} onClick={IS_DEMO ? event => event.preventDefault() : undefined} className={`btn-ghost text-red-700 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}>View</Link>
             </div>
           )}
           
@@ -219,7 +219,7 @@ function Dashboard() {
                   {stats.lowStock.map(item => `${item.name} (${item.quantity})`).join(', ')}
                 </p>
               </div>
-              <Link to="/inventory" className="btn-ghost text-amber-700 text-sm">View</Link>
+              <Link to="/inventory" aria-disabled={IS_DEMO} tabIndex={IS_DEMO ? -1 : undefined} onClick={IS_DEMO ? event => event.preventDefault() : undefined} className={`btn-ghost text-amber-700 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}>View</Link>
             </div>
           )}
           
@@ -236,7 +236,7 @@ function Dashboard() {
                   {stats.nearExpiry.map(item => `${item.name} (${daysUntil(item.expiryDate)} days)`).join(', ')}
                 </p>
               </div>
-              <Link to="/inventory" className="btn-ghost text-blue-700 text-sm">View</Link>
+              <Link to="/inventory" aria-disabled={IS_DEMO} tabIndex={IS_DEMO ? -1 : undefined} onClick={IS_DEMO ? event => event.preventDefault() : undefined} className={`btn-ghost text-blue-700 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}>View</Link>
             </div>
           )}
         </div>

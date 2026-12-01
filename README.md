@@ -256,13 +256,16 @@ This is the **standard, universal flow** used in hospitals and clinics worldwide
 
 ```bash
 # Clone the repository
-git clone https://github.com/Sharon-DA/cliniccare-lite.git
+git clone https://github.com/huzai7a-dev/cliniccare.git
 
 # Navigate to project
-cd cliniccare-lite
+cd cliniccare
 
 # Install dependencies
 npm install
+
+# Enable demo mode
+cp .env.example .env
 
 # Start development server
 npm run dev
@@ -271,7 +274,7 @@ npm run dev
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ### Demo Credentials
-Create a new account with any username/password, or use the app to explore all features.
+With `VITE_IS_DEMO=true`, sign in with username `demo` and password `demo123`. Set it to `false` for the full app.
 
 ---
 

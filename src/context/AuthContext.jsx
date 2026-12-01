@@ -9,12 +9,14 @@
  */
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { IS_DEMO } from '../utils/constants';
 
 const AuthContext = createContext(null);
 
 // Storage keys
 const AUTH_USER_KEY = 'cliniccare_user';
 const AUTH_USERS_KEY = 'cliniccare_users';
+const DEMO_USER = { id: 'demo', username: 'demo', name: 'Demo', role: 'clinician' };
 
 /**
  * AuthProvider Component
@@ -29,7 +31,12 @@ export function AuthProvider({ children }) {
     const storedUser = localStorage.getItem(AUTH_USER_KEY);
     if (storedUser) {
       try {
-        setUser(JSON.parse(storedUser));
+        const sessionUser = JSON.parse(storedUser);
+        if (IS_DEMO && sessionUser.id === DEMO_USER.id) {
+          setUser(DEMO_USER);
+        } else if (!IS_DEMO && sessionUser.id !== DEMO_USER.id) {
+          setUser(sessionUser);
+        }
       } catch (e) {
         localStorage.removeItem(AUTH_USER_KEY);
       }
@@ -84,6 +91,16 @@ export function AuthProvider({ children }) {
    * @returns {Object} Result with success status and message
    */
   const login = (username, password) => {
+    if (IS_DEMO) {
+      if (username !== 'demo' || password !== 'demo123') {
+        return { success: false, message: 'Invalid username or password' };
+      }
+
+      setUser(DEMO_USER);
+      localStorage.setItem(AUTH_USER_KEY, JSON.stringify(DEMO_USER));
+      return { success: true, message: 'Login successful' };
+    }
+
     const usersJson = localStorage.getItem(AUTH_USERS_KEY);
     const users = usersJson ? JSON.parse(usersJson) : [];
     

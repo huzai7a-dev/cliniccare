@@ -8,7 +8,7 @@ import React, { useState, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useLocalDB } from '../hooks/useLocalDB';
 import { useNotifications } from '../context/NotificationContext';
-import { STORAGE_KEYS, IMMUNIZATIONS, APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from '../utils/constants';
+import { IS_DEMO, STORAGE_KEYS, IMMUNIZATIONS, APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from '../utils/constants';
 import { formatDate, formatAge, getInitials, downloadFile, formatTime } from '../utils/helpers';
 
 import Modal from '../components/common/Modal';
@@ -356,7 +356,10 @@ function PatientDetail() {
                     {/* View Full Summary Button */}
                     <Link
                       to={`/visit-summary/${apt.id}`}
-                      className="btn-secondary whitespace-nowrap"
+                      aria-disabled={IS_DEMO}
+                      tabIndex={IS_DEMO ? -1 : undefined}
+                      onClick={IS_DEMO ? event => event.preventDefault() : undefined}
+                      className={`btn-secondary whitespace-nowrap ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />

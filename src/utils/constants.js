@@ -4,6 +4,8 @@
  * @description Centralized constants for the ClinicCare Lite application
  */
 
+export const IS_DEMO = import.meta.env.VITE_IS_DEMO === 'true';
+
 // Storage Keys
 export const STORAGE_KEYS = {
   PATIENTS: 'cliniccare_patients',

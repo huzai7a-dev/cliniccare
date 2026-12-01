@@ -9,6 +9,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 import { useFormValidation } from '../hooks/useFormValidation';
+import { IS_DEMO } from '../utils/constants';
 
 // Validation schema
 const loginSchema = {
@@ -82,7 +83,7 @@ function Login() {
             <span className="text-white/80">Anywhere, Anytime</span>
           </h1>
           <p className="text-lg text-white/70 max-w-md">
-            Offline-first clinic management. Track patients, inventory, and appointments 
+            Offline-first clinic management. Track patients, inventory, and appointments
             even without internet connection.
           </p>
           
@@ -193,12 +194,14 @@ function Login() {
           </form>
           
           {/* Sign Up Link */}
-          <p className="mt-6 text-center text-slate-500">
-            Don't have an account?{' '}
-            <Link to="/signup" className="font-medium text-clinic-600 hover:text-clinic-700">
-              Sign up
-            </Link>
-          </p>
+          {!IS_DEMO && (
+            <p className="mt-6 text-center text-slate-500">
+              Don't have an account?{' '}
+              <Link to="/signup" className="font-medium text-clinic-600 hover:text-clinic-700">
+                Sign up
+              </Link>
+            </p>
+          )}
           
           {/* Demo Credentials */}
           <div className="mt-8 p-4 bg-slate-50 rounded-xl border border-slate-200">
@@ -206,8 +209,8 @@ function Login() {
               Demo Credentials
             </p>
             <p className="text-sm text-slate-600">
-              Create a new account to get started, or use your existing credentials.
-              All data is stored locally in your browser.
+              {IS_DEMO ? 'Username: demo, password: demo123. All data is stored locally in your browser.' :
+                'Create a new account to get started, or use your existing credentials. All data is stored locally in your browser.'}
             </p>
           </div>
         </div>

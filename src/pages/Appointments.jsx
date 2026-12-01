@@ -8,7 +8,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocalDB } from '../hooks/useLocalDB';
 import { useNotifications } from '../context/NotificationContext';
-import { STORAGE_KEYS, APPOINTMENT_STATUS, APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from '../utils/constants';
+import { IS_DEMO, STORAGE_KEYS, APPOINTMENT_STATUS, APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_COLORS } from '../utils/constants';
 import { formatDate, formatTime, isDateToday, sortBy } from '../utils/helpers';
 import { exportAppointments, exportAttendanceReport } from '../utils/exportUtils';
 
@@ -382,7 +382,10 @@ function Appointments() {
                   {apt.status === APPOINTMENT_STATUS.CHECKED_IN && (
                     <Link
                       to="/triage"
-                      className="btn-primary py-1.5 px-3 text-sm"
+                      aria-disabled={IS_DEMO}
+                      tabIndex={IS_DEMO ? -1 : undefined}
+                      onClick={IS_DEMO ? event => event.preventDefault() : undefined}
+                      className={`btn-primary py-1.5 px-3 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       Triage →
                     </Link>
@@ -390,7 +393,10 @@ function Appointments() {
                   {apt.status === APPOINTMENT_STATUS.IN_QUEUE && (
                     <Link
                       to="/queue"
-                      className="btn-primary py-1.5 px-3 text-sm"
+                      aria-disabled={IS_DEMO}
+                      tabIndex={IS_DEMO ? -1 : undefined}
+                      onClick={IS_DEMO ? event => event.preventDefault() : undefined}
+                      className={`btn-primary py-1.5 px-3 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       View Queue →
                     </Link>
@@ -398,7 +404,10 @@ function Appointments() {
                   {apt.status === APPOINTMENT_STATUS.TRIAGED && (
                     <Link
                       to="/queue"
-                      className="btn-secondary py-1.5 px-3 text-sm"
+                      aria-disabled={IS_DEMO}
+                      tabIndex={IS_DEMO ? -1 : undefined}
+                      onClick={IS_DEMO ? event => event.preventDefault() : undefined}
+                      className={`btn-secondary py-1.5 px-3 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       Triaged - Add to Queue
                     </Link>
@@ -406,7 +415,10 @@ function Appointments() {
                   {apt.status === APPOINTMENT_STATUS.WITH_DOCTOR && (
                     <Link
                       to="/consultation"
-                      className="btn-primary py-1.5 px-3 text-sm"
+                      aria-disabled={IS_DEMO}
+                      tabIndex={IS_DEMO ? -1 : undefined}
+                      onClick={IS_DEMO ? event => event.preventDefault() : undefined}
+                      className={`btn-primary py-1.5 px-3 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       Continue Consultation →
                     </Link>
@@ -414,7 +426,10 @@ function Appointments() {
                   {apt.status === APPOINTMENT_STATUS.PHARMACY && (
                     <Link
                       to="/pharmacy"
-                      className="btn-secondary py-1.5 px-3 text-sm"
+                      aria-disabled={IS_DEMO}
+                      tabIndex={IS_DEMO ? -1 : undefined}
+                      onClick={IS_DEMO ? event => event.preventDefault() : undefined}
+                      className={`btn-secondary py-1.5 px-3 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       View Pharmacy →
                     </Link>
@@ -422,7 +437,10 @@ function Appointments() {
                   {apt.status === APPOINTMENT_STATUS.LAB && (
                     <Link
                       to="/lab"
-                      className="btn-secondary py-1.5 px-3 text-sm"
+                      aria-disabled={IS_DEMO}
+                      tabIndex={IS_DEMO ? -1 : undefined}
+                      onClick={IS_DEMO ? event => event.preventDefault() : undefined}
+                      className={`btn-secondary py-1.5 px-3 text-sm ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       View Lab →
                     </Link>
@@ -430,7 +448,10 @@ function Appointments() {
                   {apt.status === APPOINTMENT_STATUS.COMPLETED && (
                     <Link
                       to={`/visit/${apt.id}`}
-                      className="btn-secondary py-1.5 px-3 text-sm flex items-center gap-1"
+                      aria-disabled={IS_DEMO}
+                      tabIndex={IS_DEMO ? -1 : undefined}
+                      onClick={IS_DEMO ? event => event.preventDefault() : undefined}
+                      className={`btn-secondary py-1.5 px-3 text-sm flex items-center gap-1 ${IS_DEMO ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />

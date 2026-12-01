@@ -11,7 +11,7 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { NAV_ITEMS } from '../../utils/constants';
+import { IS_DEMO, NAV_ITEMS } from '../../utils/constants';
 
 // Icon components for navigation
 const Icons = {
@@ -187,6 +187,17 @@ function Sidebar({ isOpen, onClose }) {
                       <span className="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">
                         {item.section}
                       </span>
+                    </li>
+                  );
+                }
+
+                if (IS_DEMO && !['/dashboard', '/patients', '/appointments'].includes(item.path)) {
+                  return (
+                    <li key={item.path}>
+                      <button type="button" disabled className="nav-link w-full text-left opacity-50 cursor-not-allowed" title="Unavailable in demo">
+                        {Icons[item.icon]}
+                        <span>{item.label}</span>
+                      </button>
                     </li>
                   );
                 }

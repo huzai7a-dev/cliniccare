@@ -9,8 +9,9 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
+import { IS_DEMO } from './utils/constants';
 
 // Layout Components
 import Sidebar from './components/layout/Sidebar';
@@ -42,10 +43,17 @@ import VisitSummary from './pages/VisitSummary';
  * Redirects to login if user is not authenticated
  */
 const ProtectedRoute = ({ children, allowedRoles = [] }) => {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
+  const { pathname } = useLocation();
+
+  if (isLoading) return null;
   
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
+  }
+
+  if (IS_DEMO && !['/dashboard', '/patients', '/appointments'].includes(pathname) && !pathname.startsWith('/patients/')) {
+    return <Navigate to="/dashboard" replace />;
   }
   
   // Check role-based access if roles are specified
@@ -122,7 +130,7 @@ function App() {
       />
       <Route 
         path="/signup" 
-        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Signup />} 
+        element={IS_DEMO ? <Navigate to="/login" replace /> : isAuthenticated ? <Navigate to="/dashboard" replace /> : <Signup />}
       />
       
       {/* Protected Routes */}
